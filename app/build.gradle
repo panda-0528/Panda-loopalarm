@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' version '9.2.1' }
+android {
+    namespace 'cn.pandatime.loop'
+    compileSdk 37
+    defaultConfig {
+        applicationId 'cn.pandatime.loop'
+        minSdk 33
+        targetSdk 37
+        versionCode 2
+        versionName '1.1'
+    }
+}
