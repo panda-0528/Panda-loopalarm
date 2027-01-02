@@ -36,13 +36,14 @@ public final class RingService extends Service {
             ch.setSound(null,null);ch.enableVibration(false);ch.setShowBadge(false);
             Alarm.nm(this).createNotificationChannel(ch);
             Intent end=new Intent(this,Alarm.class).setAction(Alarm.ACK).putExtra("serial",s.serial);
-            Notification n=new Notification.Builder(this,SERVICE).setSmallIcon(R.drawable.status)
+            Notification.Builder notice=new Notification.Builder(this,SERVICE).setSmallIcon(R.drawable.status)
                 .setContentTitle(s.title()).setContentText("正在播放 · "+Alarm.NAMES[s.tone])
                 .setOnlyAlertOnce(true).setOngoing(true)
                 .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_DEFERRED)
                 .addAction(new Notification.Action.Builder((android.graphics.drawable.Icon)null,"知道了",
-                    PendingIntent.getBroadcast(this,9,end,Alarm.FLAGS)).build()).build();
-            startForeground(ID,n);
+                    PendingIntent.getBroadcast(this,9,end,Alarm.FLAGS)).build());
+            if(s.serial>=0)notice.addAction(Alarm.endAction(this,s));
+            startForeground(ID,notice.build());
             play(getApplicationContext(),s,this);
         }catch(RuntimeException ex){
             Log.w(TAG,"Playing without service",ex);play(getApplicationContext(),s,null);stopSelf(startId);
@@ -97,7 +98,6 @@ public final class RingService extends Service {
             try{
                 player=MediaPlayer.create(app,Alarm.SOUNDS[state.tone],Alarm.ATTR,0);
                 if(player==null)throw new IllegalStateException("Media resource unavailable");
-                float level=state.volume/100f;player.setVolume(level,level);
                 player.setOnErrorListener((mp,what,extra)->{Log.e(TAG,"Media error "+what);finish();return true;});
                 player.setOnCompletionListener(mp->{
                     if(active!=this||player!=mp)return;
@@ -107,7 +107,7 @@ public final class RingService extends Service {
                     else h.postDelayed(this::finish,180);
                 });
                 player.start();count++;
-                Log.i(TAG,"alarm tone="+state.tone+" play="+count+"/"+state.repeats+" volume="+state.volume+" service="+(owner!=null));
+                Log.i(TAG,"alarm tone="+state.tone+" play="+count+"/"+state.repeats+" service="+(owner!=null));
             }catch(RuntimeException ex){Log.e(TAG,"Could not play audio",ex);finish();}
         }
         void finish(){

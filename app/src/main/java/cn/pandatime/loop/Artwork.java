@@ -11,10 +11,16 @@ final class Artwork extends View {
     final RectF rect=new RectF();
     Canvas c;
     float fraction=1;
+    boolean blue;
+    int tint(int color){
+        if(!blue || Color.green(color)<=Color.red(color)+6 || Color.green(color)<Color.blue(color))return color;
+        int r=Color.red(color),g=Color.green(color),b=Color.blue(color);
+        return Color.argb(Color.alpha(color),Math.min(255,r+(g-r)/8),Math.min(255,(r+g*2)/3),Math.min(255,g+15));
+    }
     Artwork(Context ctx,int type){super(ctx);kind=type;setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);}
-    void fill(int col){p.setStyle(Paint.Style.FILL);p.setColor(col);p.setShader(null);}
+    void fill(int col){p.setStyle(Paint.Style.FILL);p.setColor(tint(col));p.setShader(null);}
     void pen(int col,float width){fill(col);p.setStrokeWidth(width);p.setStyle(Paint.Style.STROKE);p.setStrokeCap(Paint.Cap.ROUND);p.setStrokeJoin(Paint.Join.ROUND);}
-    void grad(float y,float end,int a,int b){fill(a);p.setShader(new LinearGradient(0,y,0,end,a,b,Shader.TileMode.CLAMP));}
+    void grad(float y,float end,int a,int b){fill(a);p.setShader(new LinearGradient(0,y,0,end,tint(a),tint(b),Shader.TileMode.CLAMP));}
     void oval(float x,float y,float a,float b){c.drawOval(x-a,y-b,x+a,y+b,p);}
     void oval(float x,float y,float a,float b,int col){fill(col);oval(x,y,a,b);}
     void line(float x,float y,float a,float b){c.drawLine(x,y,a,b,p);}
@@ -94,7 +100,7 @@ final class Artwork extends View {
         pen(0xffb3e8d6,23);c.drawOval(rect,p);
         float start=360*(1-Math.max(0,Math.min(fraction,1)));
         pen(0xff00a678,22);
-        p.setShader(new LinearGradient(80,140,485,560,new int[]{0xff069d70,0xff35ce90,0xff00a98b},null,Shader.TileMode.CLAMP));
+        p.setShader(new LinearGradient(80,140,485,560,blue?new int[]{0xff164186,0xff376dc5,0xff153f8b}:new int[]{0xff069d70,0xff35ce90,0xff00a98b},null,Shader.TileMode.CLAMP));
         c.drawArc(rect,-90+start,360-start,false,p);
         pen(0x88beffda,4);c.drawArc(104,174,456,526,-90+start,360-start,false,p);
         for(int i=0;i<12;i++){
@@ -126,7 +132,24 @@ final class Artwork extends View {
         c.save();c.translate(-90,-19);c.rotate(64);grad(-61,61,SOFT,DARK);oval(0,0,22,59);c.restore();
         grad(-12,93,0xffffffff,0xffe6f4f6);oval(0,36,79,51);
         c.translate(-11,-86);c.scale(1.09f,1.09f);face(true);c.restore();
-        glint(314,63,0xffffae38);
+        glint(314,63,blue?0xff3256a1:0xff129970);
+    }
+    static Bitmap mascot(Context ctx,boolean rest){
+        Artwork a=new Artwork(ctx,rest?STRETCH:DIAL);
+        Bitmap bm=Bitmap.createBitmap(280,220,Bitmap.Config.ARGB_8888);
+        Canvas canvas=new Canvas(bm);
+        a.c=canvas;
+        if(rest){
+            a.layout(0,0,560,389);
+            canvas.scale(.66f,.66f);canvas.translate(-76,-11);a.stretch();
+        }else{
+            canvas.translate(132,132);canvas.scale(1.36f,1.36f);
+            a.sprig(-74,46,-54,.55f);a.sprig(79,48,57,.6f);
+            canvas.save();canvas.clipRect(-100,-100,100,46);a.face(false);canvas.restore();a.glint(57,-54,0xff184d9b);
+            a.pen(0xff2356a4,6);a.line(-90,46,92,46);
+            a.oval(-64,44,20,14,DARK);a.oval(64,44,20,14,DARK);
+        }
+        a.c=null;return bm;
     }
     @Override protected void onDraw(Canvas canvas){
         c=canvas;c.save();

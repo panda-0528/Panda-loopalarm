@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="84dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <Chronometer android:id="@+id/remaining" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:textStyle="bold" android:fontFamily="sans-serif" android:singleLine="true" android:includeFontPadding="false" android:textSize="30dp"/>
+                <TextView android:id="@+id/next_phase" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginStart="5dp" android:gravity="center_vertical" android:singleLine="true" android:textSize="13dp" android:textStyle="bold"/>
+            </LinearLayout>
+            <TextView android:id="@+id/estimate" android:layout_width="match_parent" android:layout_height="22dp" android:singleLine="true" android:textSize="12sp" android:gravity="center_vertical" android:textColor="@color/estimate" />
+        </LinearLayout>
+        <ImageView android:id="@+id/mascot" android:layout_width="66dp" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no"/>
+    </LinearLayout>
+    <ProgressBar android:id="@+id/track" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:minHeight="3dp" android:maxHeight="6dp" android:indeterminate="false" android:progressBackgroundTint="#302E86AC"/>
+</LinearLayout>

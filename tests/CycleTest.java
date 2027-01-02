@@ -3,6 +3,15 @@ public class CycleTest {
  public static void main(String[] args) {
     Cycle c=new Cycle();
     assert c.remaining(0)==1200000;
+    assert c.rest==120 && c.work==1200;
+    c.select(true,93,true,0);c.select(false,1350,true,0);
+    c.select(true,120,false,0);c.select(false,1200,false,0);
+    assert c.lastRest==93 && c.lastWork==1350;
+    c.resume(10);c.select(true,150,true,88);assert c.due==1200010;
+    c.select(false,50,true,100);assert c.due==50100;
+    c.pause(110);c.select(false,1200,false,200);assert c.left==1200000;
+    c.stop();assert c.lastWork==50 && c.lastRest==150;
+    c.rest=300;
     c.resume(180);assert c.due==1200180;
     assert !c.advance(1200179);
     assert c.advance(1200180)&&c.resting&&c.due==1500180;
@@ -20,6 +29,15 @@ public class CycleTest {
     }
     c.stop();c.resume(0);assert c.advance(130000008001L)&&c.resting&&c.due==130000013000L;
     assert Cycle.time(999).equals("00:01");assert Cycle.time(60001).equals("01:01");
+    long previous=c.session;
+    assert c.on && c.alert && c.resting;
+    assert c.endSession(previous);
+    assert !c.on && !c.alert && !c.resting && c.due==0 && c.left==0;
+    assert c.work==8 && c.rest==5 && !c.advance(140000000000L);
+    c.resume(100);
+    assert !c.endSession(previous) && c.on;
+    c.pause(200);
+    assert c.endSession(c.session) && c.remaining(300)==8000;
     System.out.println("Cycle tests passed");
  }
 }

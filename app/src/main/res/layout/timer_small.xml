@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="38dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <Chronometer android:id="@+id/remaining" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:textStyle="bold" android:fontFamily="sans-serif" android:singleLine="true" android:includeFontPadding="false" android:textSize="25dp"/>
+                <TextView android:id="@+id/next_phase" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginStart="7dp" android:gravity="center_vertical" android:singleLine="true" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="9dp" android:autoSizeMaxTextSize="14dp" android:autoSizeStepGranularity="1dp" android:textStyle="bold"/>
+            </LinearLayout>
+            
+        </LinearLayout>
+        <ImageView android:id="@+id/mascot" android:layout_width="51dp" android:layout_height="match_parent" android:scaleType="fitEnd" android:importantForAccessibility="no"/>
+    </LinearLayout>
+    <ProgressBar android:id="@+id/track" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:minHeight="3dp" android:maxHeight="6dp" android:indeterminate="false" android:progressBackgroundTint="#302E86AC"/>
+</LinearLayout>

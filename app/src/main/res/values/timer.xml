@@ -1,0 +1,7 @@
+<resources>
+    <color name="focus_ink">#143B79</color>
+    <color name="rest_ink">#006650</color>
+    <color name="estimate">#52697B</color>
+    <color name="focus_bar">#245DB1</color>
+    <color name="rest_bar">#05A67A</color>
+</resources>

@@ -2,14 +2,35 @@ package cn.pandatime.loop;
 import java.util.Locale;
 
 final class Cycle {
-    int work=1200, rest=300, tone, repeats=1, volume=100;
+    int work=1200, rest=120, tone, repeats=1;
+    int lastWork=1800, lastRest=300;
+    void select(boolean breakTime,int seconds,boolean custom,long now){
+        if(seconds<5 || seconds>10859)throw new IllegalArgumentException();
+        int before=breakTime?rest:work;
+        if(breakTime){
+            rest=seconds;
+            if(custom && seconds!=120)lastRest=seconds;
+        }else{
+            work=seconds;
+            if(custom && seconds!=1200)lastWork=seconds;
+        }
+        if(before!=seconds && resting==breakTime){
+            if(on)due=now+seconds*1000L;
+            else if(left>0)left=seconds*1000L;
+        }
+    }
     boolean sound=true, vibrate=true, on, resting, alert;
-    long due, left, serial;
+    long due, left, serial, session;
     int seconds(){return resting?rest:work;}
     long remaining(long now){return on?Math.max(0,due-now):left>0?left:work*1000L;}
     void resume(long now){ if(!on){due=now+remaining(now);left=0;on=true;} }
     void pause(long now){ if(on){left=Math.max(1,due-now);on=false;alert=false;} }
-    void stop(){left=due=0;on=resting=alert=false;}
+    void stop(){session++;left=due=0;on=resting=alert=false;}
+    boolean endSession(long expected){
+        if(session!=expected || (!on && left==0))return false;
+        stop();
+        return true;
+    }
     boolean advance(long now){
         if(!on || due>now)return false;
         long pair=1000L*(work+rest);
