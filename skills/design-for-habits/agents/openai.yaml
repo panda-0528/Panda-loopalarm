@@ -1,0 +1,4 @@
+interface:
+  display_name: "按使用习惯设计界面"
+  short_description: "从真实场景梳理信息主次和常用操作，用可视化方案验证界面是否顺手"
+  default_prompt: "请用 $design-for-habits 评审这个界面，找出最费劲的操作，画出改进方案，并说明怎么验证。"
